@@ -56,6 +56,18 @@ Project: Atlas, hours: 32
 OK
 ~~~
 
+
+<details>
+<summary>Для сравнения — запуск другой реализации из hlebhleb/piaps10</summary>
+
+В проекте [hlebhleb/piaps10](https://github.com/hlebhleb/piaps10) демонстрация запускается командой `java -cp build\classes demo.Main --demo`. В этой работе `Main` запрашивает название курса и проверяет связи между объектами. Результат его запуска приведён выше.
+
+![Демонстрационный запуск hlebhleb/piaps10 в командной строке Windows](https://github.com/hlebhleb/piaps10/raw/main/screens/execution.png)
+
+[Источник скриншота и диаграммы примера](https://github.com/hlebhleb/piaps10/tree/main/screens)
+
+</details>
+
 ## UML → Java → UML
 
 [RoundTrip.java](RoundTrip.java) читает исходную диаграмму, создаёт Java-классы в `src` и по их объявлениям строит [обратную модель](reverse.puml). Утилита поддерживает подмножество PlantUML, используемое в работе. Вид связи и кратности сохраняются в комментариях `// uml`.
