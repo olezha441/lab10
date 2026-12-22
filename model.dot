@@ -1,0 +1,20 @@
+digraph G {
+graph[ranksep=0.85,nodesep=.6,splines=polyline];node[shape=record,fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#eff5f8",color="#23405a"];edge[fontname="DejaVu Sans",fontsize=11,labeldistance=1.8,color="#23405a"]
+University [label="{University|name: String\lfaculties: List\<Faculty\>\lemployees: List\<Employee\>\l|employeeCount(): int\l}"];
+Faculty [label="{Faculty|name: String\ldean: Employee\linstitutes: List\<Institute\>\l}"];
+Institute [label="{Institute|name: String\laddress: String\l}"];
+Employee [label="{abstract Employee|socialId: String\lname: String\lemail: String\l}"];
+Administrator [label="{Administrator|position: String\l}"];
+Researcher [label="{Researcher|area: String\linstitutes: List\<Institute\>\lprojectHours: Map\<Project, Integer\>\lcourses: List\<Course\>\l|assignCourse(Course course): boolean\l}"];
+Project [label="{Project|name: String\lstart: LocalDate\lend: LocalDate\l}"];
+Course [label="{Course|id: int\lname: String\lweeklyHours: int\l}"];
+Employee -> Administrator [dir=back,arrowtail=empty];
+Employee -> Researcher [dir=back,arrowtail=empty];
+University->Faculty[dir=back,arrowtail=diamond,taillabel="1",headlabel="1..*",label="faculties"];
+University->Employee[dir=back,arrowtail=odiamond,taillabel="1",headlabel="0..*",label="employees"];
+Faculty->Institute[dir=back,arrowtail=diamond,taillabel="1",headlabel="1..*",label="institutes"];
+Faculty->Employee[arrowhead=vee,taillabel="0..*",headlabel="1",label="dean"];
+Researcher->Institute[arrowhead=vee,taillabel="0..*",headlabel="1..*",label="institutes"];
+Researcher->Project[arrowhead=vee,taillabel="0..*",headlabel="0..*",label="projectHours"];
+Researcher->Course[arrowhead=vee,taillabel="0..*",headlabel="0..*",label="courses"];
+}

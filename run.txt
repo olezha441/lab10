@@ -1,0 +1,16 @@
++ java -m jdk.compiler/com.sun.tools.javac.Main -d out RoundTrip.java
++ java -cp out RoundTrip generate
+generate OK
++ java -m jdk.compiler/com.sun.tools.javac.Main -d out src/Administrator.java src/Course.java src/Employee.java src/Faculty.java src/Institute.java src/Project.java src/Researcher.java src/University.java Main.java
++ echo Compilation OK
+Compilation OK
++ java -cp out Main
+Course name: Information Systems
+VSU / Computer Science / Software Engineering
+Employees: 2, dean: Anna
+Lecturer: Ivan, course: Information Systems
+Hours per week: 4
+Project: Atlas, hours: 32
+OK
++ java -cp out RoundTrip reverse
+reverse OK

@@ -1,0 +1,13 @@
+digraph activity {
+graph[nodesep=.35,ranksep=.24]
+node[fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#edf4f8",color="#264963"]
+edge[fontname="DejaVu Sans",fontsize=10,arrowsize=.7]
+a[shape=circle,label="",width=.2,fillcolor=black]
+z[shape=doublecircle,label="",width=.2,fillcolor=black]
+b[label="Выбрать курс"];c[label="Выбрать сотрудника"];d[label="Проверить категорию сотрудника"]
+e[shape=diamond,style=solid,label="Научный сотрудник?"]
+f[label="Проверить список курсов"];g[shape=diamond,style=solid,label="Курс уже назначен?"]
+h[label="Сообщить о неверной категории"];i[label="Сообщить о повторном назначении"]
+j[label="Добавить курс сотруднику"];k[label="Подтвердить назначение"]
+a->b->c->d->e;e->h[label="[нет]"];e->f[label="[да]"];f->g;g->i[label="[да]"];g->j[label="[нет]"];j->k;k->z;i->z;h->z
+}

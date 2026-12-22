@@ -1,0 +1,17 @@
+graph use {
+graph[rankdir=LR, nodesep=.28,ranksep=.65]
+node[fontname="DejaVu Sans",fontsize=12,shape=ellipse,color="#264963"]
+edge[fontname="DejaVu Sans",fontsize=10]
+a[shape=plaintext,label="«actor»\nДекан"]
+b[shape=plaintext,label="«actor»\nНаучный сотрудник"]
+subgraph cluster_univ {
+label="Университетская информационная система";fontname="DejaVu Sans";color="#264963"
+u[label="Назначить преподавателя"]
+v[label="Проверить назначение"]
+l[label="Просмотреть курсы факультета"]
+m[label="Просмотреть свои курсы"]
+n[label="Указать часы участия в проекте"]
+u--v[dir=forward,arrowhead=vee,style=dashed,label="«include»"]
+}
+a--u;a--l;b--m;b--n
+}

@@ -1,0 +1,51 @@
+@startuml
+class Administrator {
+ position: String
+}
+class Course {
+ id: int
+ name: String
+ weeklyHours: int
+}
+abstract class Employee {
+ socialId: String
+ name: String
+ email: String
+}
+class Faculty {
+ name: String
+ dean: Employee
+ institutes: List<Institute>
+}
+class Institute {
+ name: String
+ address: String
+}
+class Project {
+ name: String
+ start: LocalDate
+ end: LocalDate
+}
+class Researcher {
+ area: String
+ institutes: List<Institute>
+ projectHours: Map<Project, Integer>
+ courses: List<Course>
+ assignCourse(Course course): boolean
+}
+class University {
+ name: String
+ faculties: List<Faculty>
+ employees: List<Employee>
+ employeeCount(): int
+}
+Employee <|-- Administrator
+Faculty "0..*" --> "1" Employee : dean
+Faculty "1" *-- "1..*" Institute : institutes
+Employee <|-- Researcher
+Researcher "0..*" --> "1..*" Institute : institutes
+Researcher "0..*" --> "0..*" Project : projectHours
+Researcher "0..*" --> "0..*" Course : courses
+University "1" *-- "1..*" Faculty : faculties
+University "1" o-- "0..*" Employee : employees
+@enduml
